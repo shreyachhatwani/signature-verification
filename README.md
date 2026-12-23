@@ -22,7 +22,7 @@ similarity techniques to calculate an image similarity score.
 - Manual review status for verification results.
 - Simple Flask-based web interface.
 
-## Technology Stack
+## Tech-Stack
 
 - Python 3.11
 - Flask
@@ -51,47 +51,6 @@ signature_verification/
 └── static/
     └── style.css
 ```
-
-## Installation
-
-### 1. Clone the repository
-
-```bash
-git clone YOUR_REPOSITORY_URL
-cd signature_verification
-```
-
-### 2. Create a virtual environment
-
-Windows:
-
-```powershell
-py -3.11 -m venv venv
-.\venv\Scripts\Activate.ps1
-```
-
-Mac/Linux:
-
-```bash
-python3.11 -m venv venv
-source venv/bin/activate
-```
-
-### 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the application
-
-```bash
-python app.py
-```
-
-### 5. Open in browser
-
-http://127.0.0.1:5000
 
 ## Application Workflow
 
@@ -138,8 +97,4 @@ is displayed.
 - Secure image storage and encryption.
 - Validation using representative genuine and forged samples.
 
-## Disclaimer
 
-This application is developed for educational and
-demonstration purposes only. It must not be used as the
-sole basis for approving or rejecting banking transactions.
