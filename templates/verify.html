@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Signature</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>SVS | Signature Verification</h2>
+    <a href="{{ url_for('index') }}">Dashboard</a>
+</div>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <h1>Signature Verification</h1>
+
+        <p>Compare a submitted signature with registered samples.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <label>Select Customer</label>
+
+            <select name="customer_id" required>
+
+                <option value="">Select Customer</option>
+
+                {% for customer in customers %}
+                <option value="{{ customer.customer_id }}">
+                    {{ customer.customer_id }} -
+                    {{ customer.customer_name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Upload Cheque Signature</label>
+
+            <input type="file"
+                   name="submitted_signature"
+                   accept=".png,.jpg,.jpeg"
+                   required>
+
+            <button type="submit">
+                Compare Signatures
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if result %}
+
+    <div class="result-card">
+
+        <h2>Verification Result</h2>
+
+        <p>
+            Customer: {{ result.customer_name }}
+        </p>
+
+        <p>
+            Customer ID: {{ result.customer_id }}
+        </p>
+
+        <div class="score">
+            {{ result.best_score }}%
+        </div>
+
+        <p>Best similarity score</p>
+
+        <h3>{{ result.status }}</h3>
+
+        <p>
+            Reference signatures compared:
+            {{ result.reference_count }}
+        </p>
+
+        <h4>Individual comparison scores</h4>
+
+        <ul>
+            {% for score in result.individual_scores %}
+            <li>Reference {{ loop.index }}: {{ score }}%</li>
+            {% endfor %}
+        </ul>
+
+        <p class="hint">
+            This is an experimental image similarity result.
+            It is not proof of identity or authorisation.
+            Manual verification is required.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

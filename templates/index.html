@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Signature Verification | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>SVS | Signature Verification</h2>
+    <span>Banking Operations Demo</span>
+</div>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Dashboard</h1>
+        <p>Customer specimen signature management and verification.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="actions">
+
+        <a href="{{ url_for('register') }}" class="action-card">
+            <h3>+ Register Customer</h3>
+            <p>Store original specimen signatures.</p>
+        </a>
+
+        <a href="{{ url_for('verify') }}" class="action-card">
+            <h3>Verify Signature</h3>
+            <p>Compare a submitted cheque signature.</p>
+        </a>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Registered Customers</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Customer Name</th>
+                    <th>Registered Signatures</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.customer_id }}</td>
+                    <td>{{ customer.customer_name }}</td>
+                    <td>{{ customer.signature_count }}</td>
+                    <td>
+                        <a href="{{ url_for('verify') }}"
+                           class="small-btn">
+                            Verify
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">
+                        No customers registered yet.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

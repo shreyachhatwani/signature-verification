@@ -1,0 +1,22 @@
+
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local database and customer signature data
+storage/customers.db
+storage/signatures/*
+
+# Keep the storage folder structure
+!storage/signatures/.gitkeep
+
+# Environment variables and secrets
+.env
+
+# IDE files
+.vscode/

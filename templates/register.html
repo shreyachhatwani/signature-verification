@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Customer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>SVS | Signature Verification</h2>
+    <a href="{{ url_for('index') }}">Dashboard</a>
+</div>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <h1>Register Customer</h1>
+
+        <p>Enter customer details and upload specimen signatures.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <label>Customer ID</label>
+
+            <input type="text"
+                   name="customer_id"
+                   placeholder="Example: CUST001"
+                   required>
+
+            <label>Customer Name</label>
+
+            <input type="text"
+                   name="customer_name"
+                   placeholder="Enter customer name"
+                   required>
+
+            <label>Specimen Signatures</label>
+
+            <p class="hint">
+                Upload 1 to 3 original signature samples.
+                PNG, JPG and JPEG formats only.
+            </p>
+
+            <input type="file"
+                   name="signatures"
+                   accept=".png,.jpg,.jpeg"
+                   multiple
+                   required>
+
+            <button type="submit">
+                Register Customer
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('index') }}">Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
